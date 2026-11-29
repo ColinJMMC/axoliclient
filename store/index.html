@@ -5,10 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Axoli Store · Axoli Coins</title>
 <meta name="description" content="Buy Axoli coins and spend them on capes, wings, hats, pets and more in the Axoli client and launcher.">
-<link rel="icon" href="assets/axolilogo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="../assets/axolilogo-192.png">
+<link rel="preload" href="../assets/fonts/Minecraft.otf" as="font" type="font/otf" crossorigin>
 <style>
   /* The launcher's ocean look: one sharp turning reef behind everything, a depth shade, glass panels
      without frosted blur, gold only where coins are. */
@@ -19,7 +17,7 @@
     --glass-strong: linear-gradient(180deg, rgba(160, 225, 255, 0.06), rgba(160, 225, 255, 0.02)), rgba(6, 19, 29, 0.9);
     --gold: 242, 184, 58; --gold-light: #ffe08a; --gold-ink: #241a05;
     --accent: #fe9fa3; --red: #f87171; --green: #4ade80;
-    --font: 'Inter', 'Segoe UI', system-ui, sans-serif; --display: 'Outfit', 'Inter', 'Segoe UI', sans-serif;
+    --font: 'Minecraft', 'Segoe UI', system-ui, sans-serif; --display: var(--font);
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; min-height: 100%; }
@@ -38,42 +36,42 @@
   .wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
 
   /* top bar */
-  header { position: sticky; top: 0; z-index: 10; background: linear-gradient(180deg, rgba(4, 14, 22, 0.92), rgba(4, 14, 22, 0.78)); border-bottom: 1px solid var(--line); }
+  header { position: sticky; top: 0; z-index: 10; background: linear-gradient(180deg, rgba(4, 14, 22, 0.92), rgba(4, 14, 22, 0.78)); border-bottom: 2px solid var(--line); }
   header .wrap { display: flex; align-items: center; gap: 14px; height: 64px; }
   .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; }
-  .brand img { width: 38px; height: 38px; border-radius: 10px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4); }
-  .brand strong { font: 800 19px/1 var(--display); letter-spacing: 0.06em; }
-  .brand span { font: 600 11px/1 var(--font); letter-spacing: 0.08em; text-transform: uppercase; color: rgb(var(--gold)); padding: 4px 8px; border-radius: 7px;
-    background: rgba(var(--gold), 0.12); border: 1px solid rgba(var(--gold), 0.35); }
+  .brand img { width: 38px; height: 38px; border-radius: 0; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4); }
+  .brand strong { font: 700 24px/1.25 var(--font); letter-spacing: 0; }
+  .brand span { font: 700 16px/1.25 var(--font); letter-spacing: 0; text-transform: uppercase; color: rgb(var(--gold)); padding: 4px 8px; border-radius: 0;
+    background: rgba(var(--gold), 0.12); border: 2px solid rgba(var(--gold), 0.35); }
   nav { margin-left: auto; display: flex; gap: 6px; }
-  nav a { text-decoration: none; color: var(--muted); font-weight: 600; font-size: 14px; padding: 8px 12px; border-radius: 9px; transition: color 0.15s, background 0.15s; }
+  nav a { text-decoration: none; color: var(--muted); font-weight: 700; font-size: 16px; padding: 8px 12px; border-radius: 0; transition: color 0.15s, background 0.15s; }
   nav a:hover { color: var(--text); background: rgba(150, 215, 255, 0.07); }
 
   /* hero */
   .hero { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 34px; align-items: center; padding: 64px 0 34px; }
-  .kicker { display: inline-flex; align-items: center; gap: 8px; font: 700 12px/1 var(--font); letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-light); }
+  .kicker { display: inline-flex; align-items: center; gap: 8px; font: 700 16px/1.25 var(--font); letter-spacing: 0; text-transform: uppercase; color: var(--gold-light); }
   .kicker img { width: 18px; height: 18px; image-rendering: pixelated; }
-  h1 { font: 800 clamp(34px, 5vw, 54px)/1.05 var(--display); margin: 14px 0 16px; letter-spacing: -0.01em; text-shadow: 0 4px 30px rgba(0, 0, 0, 0.5); }
-  .hero p { color: #bcd3e0; font-size: 17px; margin: 0; max-width: 540px; }
+  h1 { font: 700 48px/1.25 var(--font); margin: 14px 0 16px; letter-spacing: 0; text-shadow: 0 4px 30px rgba(0, 0, 0, 0.5); }
+  .hero p { color: #bcd3e0; font-size: 16px; margin: 0; max-width: 540px; }
 
-  .glass { background: var(--glass); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35); }
+  .glass { background: var(--glass); border: 2px solid var(--line); border-radius: 0; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35); }
   .who { padding: 22px; }
-  .who label { display: block; font-weight: 700; font-size: 13px; letter-spacing: 0.02em; margin-bottom: 10px; }
-  .who-row { display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 8px; border-radius: 13px; background: rgba(2, 10, 16, 0.65); border: 1px solid var(--line-2);
+  .who label { display: block; font-weight: 700; font-size: 16px; letter-spacing: 0; margin-bottom: 10px; }
+  .who-row { display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 8px; border-radius: 0; background: rgba(2, 10, 16, 0.65); border: 2px solid var(--line-2);
     transition: border-color 0.15s, box-shadow 0.15s; }
   .who-row:focus-within { border-color: rgba(150, 215, 255, 0.45); box-shadow: 0 0 0 3px rgba(150, 215, 255, 0.1); }
   .who-row.bad { border-color: rgba(248, 113, 113, 0.6); }
-  .head { width: 40px; height: 40px; border-radius: 9px; background: #0b2433 center / cover; image-rendering: pixelated; flex-shrink: 0; }
-  .who input { flex: 1; min-width: 0; background: none; border: 0; outline: none; color: var(--text); font: 600 17px var(--font); padding: 6px 2px; }
-  .who input::placeholder { color: var(--faint); font-weight: 500; }
-  .who small { display: block; margin-top: 10px; color: var(--muted); font-size: 12.5px; }
+  .head { width: 40px; height: 40px; border-radius: 0; background: #0b2433 center / cover; image-rendering: pixelated; flex-shrink: 0; }
+  .who input { flex: 1; min-width: 0; background: none; border: 0; outline: none; color: var(--text); font: 700 16px/1.25 var(--font); padding: 6px 2px; }
+  .who input::placeholder { color: var(--faint); font-weight: 400; }
+  .who small { display: block; margin-top: 10px; color: var(--muted); font-size: 16px; }
 
   /* packs */
   .packs-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: 26px 0 16px; }
-  h2 { font: 700 24px/1.2 var(--display); margin: 0; }
-  .packs-head p { margin: 0; color: var(--muted); font-size: 14px; }
+  h2 { font: 700 24px/1.25 var(--font); margin: 0; }
+  .packs-head p { margin: 0; color: var(--muted); font-size: 16px; }
   .packs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-  .pack { position: relative; display: flex; flex-direction: column; overflow: hidden; border-radius: 18px; background: var(--glass); border: 1px solid var(--line);
+  .pack { position: relative; display: flex; flex-direction: column; overflow: hidden; border-radius: 0; background: var(--glass); border: 2px solid var(--line);
     transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s; }
   .pack:hover { transform: translateY(-4px); border-color: rgba(var(--gold), 0.7); box-shadow: 0 18px 44px rgba(var(--gold), 0.14), 0 18px 40px rgba(0, 0, 0, 0.4); }
   .pack.best { border-color: rgba(var(--gold), 0.55); box-shadow: 0 0 0 1px rgba(var(--gold), 0.35), 0 18px 44px rgba(var(--gold), 0.12); }
@@ -81,41 +79,41 @@
   .pack-body { flex: 1; padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 4px; }
   .pack-body .buy { margin-top: auto; }
   .pack-body small { margin-bottom: 10px; }
-  .pack-body strong { font: 800 21px/1.15 var(--display); }
-  .pack-body small { color: var(--muted); font-size: 12.5px; min-height: 2.6em; }
-  .buy { margin-top: 10px; height: 44px; border: 0; border-radius: 12px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 9px;
-    font: 800 16px var(--font); color: var(--gold-ink); background: linear-gradient(180deg, #ffd25e, #e9a42c); box-shadow: 0 6px 18px rgba(var(--gold), 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  .pack-body strong { font: 700 24px/1.25 var(--font); }
+  .pack-body small { color: var(--muted); font-size: 16px; min-height: 2.6em; }
+  .buy { margin-top: 10px; height: 44px; border: 0; border-radius: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 9px;
+    font: 700 16px/1.25 var(--font); color: var(--gold-ink); background: linear-gradient(180deg, #ffd25e, #e9a42c); box-shadow: 0 6px 18px rgba(var(--gold), 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.45);
     transition: filter 0.15s, box-shadow 0.15s, transform 0.1s; }
   .buy:hover:not(:disabled) { filter: brightness(1.06); box-shadow: 0 8px 26px rgba(var(--gold), 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.45); }
   .buy:active:not(:disabled) { transform: translateY(1px); }
   .buy:disabled { cursor: default; filter: grayscale(0.4) brightness(0.8); }
   .buy .price { font-variant-numeric: tabular-nums; }
-  .spin { width: 16px; height: 16px; border-radius: 50%; border: 2.5px solid rgba(36, 26, 5, 0.3); border-top-color: var(--gold-ink); animation: spin 0.7s linear infinite; }
+  .spin { width: 16px; height: 16px; border-radius: 0; border: 2.5px solid rgba(36, 26, 5, 0.3); border-top-color: var(--gold-ink); animation: spin 0.7s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
 
   /* how it works */
   .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; }
   .step { padding: 20px; }
-  .step b { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; margin-bottom: 12px; font: 800 15px var(--display);
-    color: var(--text); background: rgba(150, 215, 255, 0.09); border: 1px solid var(--line-2); }
-  .step h3 { margin: 0 0 6px; font: 700 16px var(--display); }
-  .step p { margin: 0; color: var(--muted); font-size: 14px; }
+  .step b { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 0; margin-bottom: 12px; font: 700 16px/1.25 var(--font);
+    color: var(--text); background: rgba(150, 215, 255, 0.09); border: 2px solid var(--line-2); }
+  .step h3 { margin: 0 0 6px; font: 700 16px/1.25 var(--font); }
+  .step p { margin: 0; color: var(--muted); font-size: 16px; }
   section { padding: 30px 0; }
   .faq { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 16px; }
   .faq .glass { padding: 18px 20px; }
-  .faq h3 { margin: 0 0 6px; font: 700 15px var(--display); }
-  .faq p { margin: 0; color: var(--muted); font-size: 14px; }
+  .faq h3 { margin: 0 0 6px; font: 700 16px/1.25 var(--font); }
+  .faq p { margin: 0; color: var(--muted); font-size: 16px; }
 
   /* messages */
-  .notice { display: none; align-items: center; gap: 14px; padding: 16px 18px; margin-top: 20px; border-radius: 16px; border: 1px solid; }
+  .notice { display: none; align-items: center; gap: 14px; padding: 16px 18px; margin-top: 20px; border-radius: 0; border: 2px solid; }
   .notice.show { display: flex; }
   .notice.ok { background: linear-gradient(90deg, rgba(74, 222, 128, 0.14), rgba(74, 222, 128, 0.03)), rgba(6, 20, 31, 0.86); border-color: rgba(74, 222, 128, 0.45); }
   .notice.err { background: linear-gradient(90deg, rgba(248, 113, 113, 0.14), rgba(248, 113, 113, 0.03)), rgba(6, 20, 31, 0.86); border-color: rgba(248, 113, 113, 0.45); }
   .notice.soon { background: linear-gradient(90deg, rgba(var(--gold), 0.16), rgba(var(--gold), 0.03)), rgba(6, 20, 31, 0.86); border-color: rgba(var(--gold), 0.5); }
   .notice strong { display: block; }
-  .notice span { color: var(--muted); font-size: 14px; }
+  .notice span { color: var(--muted); font-size: 16px; }
 
-  footer { border-top: 1px solid var(--line); margin-top: 30px; padding: 26px 0 40px; color: var(--faint); font-size: 13px; background: linear-gradient(180deg, transparent, rgba(2, 8, 14, 0.6)); }
+  footer { border-top: 2px solid var(--line); margin-top: 30px; padding: 26px 0 40px; color: var(--faint); font-size: 16px; background: linear-gradient(180deg, transparent, rgba(2, 8, 14, 0.6)); }
   footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
   footer a { color: var(--muted); }
 
@@ -129,10 +127,93 @@
     nav a:not(.keep) { display: none; }
     .packs { gap: 12px; }
     .pack-body { padding: 12px; }
-    .pack-body strong { font-size: 18px; }
+    .pack-body strong { font-size: 16px; }
     .packs-head { flex-direction: column; align-items: flex-start; gap: 4px; }
   }
   @media (prefers-reduced-motion: reduce) { .pack, .buy { transition: none; } }
+
+  /* ------------------------------------------------------------------ the blocky look of the launcher, the game and the main page */
+  @font-face { font-family: 'Minecraft'; src: url(../assets/fonts/Minecraft.otf) format('opentype'); font-weight: 400; font-style: normal; font-display: swap; }
+  @font-face { font-family: 'Minecraft'; src: url(../assets/fonts/Minecraft-Bold.otf) format('opentype'); font-weight: 700; font-style: normal; font-display: swap; }
+  :root { --n4: polygon(4px 0, calc(100% - 4px) 0, calc(100% - 4px) 4px, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 4px calc(100% - 4px), 0 calc(100% - 4px), 0 4px, 4px 4px); --n2: polygon(2px 0, calc(100% - 2px) 0, calc(100% - 2px) 2px, 100% 2px, 100% calc(100% - 2px), calc(100% - 2px) calc(100% - 2px), calc(100% - 2px) 100%, 2px 100%, 2px calc(100% - 2px), 0 calc(100% - 2px), 0 2px, 2px 2px); }
+  body { font: 400 16px/1.5 var(--font); font-synthesis: none; -webkit-font-smoothing: none; text-rendering: optimizeSpeed; }
+  strong, b { font-weight: 700; }
+  .px { width: 16px; height: 16px; flex: none; }
+  .glass, .pack, .notice, .who-row { clip-path: var(--n4); box-shadow: none; }
+  nav a, .brand span, .step b, .head, .buy, .kicker { clip-path: var(--n2); }
+
+  /* top bar, as on the main page */
+  header { background: rgba(4, 14, 22, 0.94); }
+  .brand img { width: 32px; height: 32px; box-shadow: none; }
+  .brand strong { font: 700 24px/1 var(--font); letter-spacing: 4px; }
+  .brand span { padding: 6px 8px; }
+  nav { gap: 4px; }
+  nav a { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px; font-weight: 400; }
+  nav a .px { color: var(--accent); }
+  nav .nav-dl { margin-left: 8px; font-weight: 700; color: #16121a; background: linear-gradient(135deg, #fe9fa3, #dd838a);
+    box-shadow: inset 0 -4px 0 rgba(22, 18, 26, 0.2), inset 0 2px 0 rgba(255, 255, 255, 0.35); }
+  nav .nav-dl:hover { color: #16121a; background: linear-gradient(135deg, #fe9fa3, #dd838a); box-shadow: inset 0 -4px 0 rgba(22, 18, 26, 0.2), inset 0 2px 0 rgba(255, 255, 255, 0.5); }
+  nav .nav-dl .px { color: inherit; }
+
+  /* the top: what it is on the left, who the coins are for on the right */
+  .hero { gap: 40px; padding: 56px 0 28px; }
+  .kicker { height: 32px; padding: 0 12px; background: rgba(4, 15, 24, 0.78); border: 2px solid rgba(var(--gold), 0.4); }
+  .kicker img { width: 14px; height: 14px; }
+  h1 { font: 700 48px/1.1 var(--font); letter-spacing: 2px; margin: 18px 0 16px; text-shadow: 0 4px 0 rgba(0, 0, 0, 0.35); }
+  h1 em { font-style: normal; color: rgb(var(--gold)); }
+  .hero p { max-width: 560px; }
+  .who { padding: 20px; background: rgba(6, 20, 31, 0.88); }
+  .who label { display: flex; align-items: center; gap: 10px; }
+  .who label .px { color: rgb(var(--gold)); }
+  .who-row { padding: 8px; gap: 12px; }
+  .head { width: 48px; height: 48px; background-color: #0b2433; }
+  .who input { font: 400 24px/1.2 var(--font); padding: 6px 2px; }
+  .who small { margin-top: 12px; line-height: 1.4; }
+
+  /* the packs: a gold plate at the bottom of each, the best one marked */
+  h2 { font: 700 32px/1.25 var(--font); display: flex; align-items: center; gap: 12px; }
+  h2::before { content: ''; width: 8px; height: 8px; background: rgb(var(--gold)); flex: none; }
+  .packs-head { align-items: center; margin: 28px 0 16px; }
+  .packs { gap: 16px; }
+  .pack { background: rgba(6, 20, 31, 0.88); }
+  .pack:hover { transform: translateY(-4px); box-shadow: none; border-color: rgba(var(--gold), 0.9); }
+  .pack.best { border-color: rgba(var(--gold), 0.8); box-shadow: none; }
+  .pack img { image-rendering: auto; border-bottom: 2px solid var(--line); }
+  .pack-body { padding: 14px 14px 14px; gap: 4px; }
+  .pack-body strong { font: 700 24px/1.2 var(--font); }
+  .pack-body small { min-height: 3em; line-height: 1.4; }
+  .buy { height: 48px; gap: 10px; font: 700 16px/1 var(--font); letter-spacing: 1px;
+    box-shadow: inset 0 -5px 0 rgba(120, 74, 0, 0.35), inset 0 3px 0 rgba(255, 255, 255, 0.45); }
+  .buy:hover:not(:disabled) { filter: brightness(1.06); box-shadow: inset 0 -5px 0 rgba(120, 74, 0, 0.35), inset 0 3px 0 rgba(255, 255, 255, 0.6); }
+  .spin { border-radius: 50%; }
+
+  /* how it works, good to know */
+  section { padding: 34px 0 6px; }
+  .step { display: grid; grid-template-columns: 48px 1fr; grid-template-rows: 48px 1fr; column-gap: 16px; row-gap: 10px; align-items: center; padding: 20px; background: rgba(6, 20, 31, 0.86); }
+  .step b { width: 48px; height: 48px; margin: 0; font: 700 24px/1 var(--font); color: var(--gold-ink); background: linear-gradient(180deg, #ffd25e, #e9a42c); border: 0; }
+  .step h3 { margin: 0; font: 700 16px/1.4 var(--font); }
+  .step p { grid-column: 1 / -1; }
+  .faq .glass { padding: 18px 20px; background: rgba(6, 20, 31, 0.86); }
+  .faq h3 { display: flex; align-items: center; gap: 10px; font: 700 16px/1.4 var(--font); }
+  .faq h3 .px { color: var(--accent); }
+  .faq a, .notice a { color: var(--accent); }
+  .notice { padding: 14px 18px; }
+  footer .wrap { gap: 10px 24px; }
+
+  @media (max-width: 900px) {
+    h1 { font-size: 32px; }
+    .hero { gap: 28px; padding-top: 36px; }
+  }
+  @media (max-width: 520px) {
+    header .wrap { height: 56px; }
+    .brand strong { font-size: 16px; letter-spacing: 3px; }
+    nav a .px { display: none; }
+    nav .nav-dl { display: none; }
+    h1 { font-size: 24px; letter-spacing: 1px; }
+    h2 { font-size: 24px; }
+    .pack-body strong { font-size: 16px; }
+    .who input { font-size: 16px; }
+  }
 </style>
 </head>
 <body>
@@ -143,13 +224,14 @@
 <header>
   <div class="wrap">
     <a class="brand" href="./">
-      <img src="assets/axolilogo.png" alt="">
+      <img src="../assets/axolilogo-192.png" alt="">
       <strong>AXOLI</strong>
       <span>Store</span>
     </a>
     <nav>
-      <a href="../">About Axoli</a>
+      <a href="../"><svg class="px" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path d="M7 1h2v1h-2zM6 2h1v1h-1zM9 2h1v1h-1zM5 3h1v1h-1zM10 3h1v1h-1zM4 4h1v1h-1zM11 4h1v1h-1zM3 5h1v1h-1zM12 5h1v1h-1zM2 6h1v1h-1zM13 6h1v1h-1zM1 7h3v1h-3zM12 7h3v1h-3zM3 8h1v1h-1zM12 8h1v1h-1zM3 9h1v1h-1zM6 9h4v1h-4zM12 9h1v1h-1zM3 10h1v1h-1zM6 10h1v1h-1zM9 10h1v1h-1zM12 10h1v1h-1zM3 11h1v1h-1zM6 11h1v1h-1zM9 11h1v1h-1zM12 11h1v1h-1zM3 12h1v1h-1zM6 12h1v1h-1zM9 12h1v1h-1zM12 12h1v1h-1zM3 13h4v1h-4zM9 13h4v1h-4z" fill="currentColor"/></svg>About Axoli</a>
       <a class="keep" href="https://discord.gg/pU6fFNNepQ" rel="noopener">Discord</a>
+      <a class="nav-dl" href="../#download"><svg class="px" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path d="M7 1h2v1h-2zM7 2h2v1h-2zM7 3h2v1h-2zM7 4h2v1h-2zM7 5h2v1h-2zM3 6h2v1h-2zM7 6h2v1h-2zM11 6h2v1h-2zM4 7h2v1h-2zM7 7h2v1h-2zM10 7h2v1h-2zM5 8h6v1h-6zM6 9h4v1h-4zM7 10h2v1h-2zM2 12h12v1h-12zM2 13h12v1h-12z" fill="currentColor"/></svg>Download</a>
     </nav>
   </div>
 </header>
@@ -158,11 +240,11 @@
   <div class="hero">
     <div>
       <span class="kicker"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7' shape-rendering='crispEdges'%3E%3Cpath fill='%23b07a12' d='M2 0h3v1H2zM1 1h1v1H1zM5 1h1v1H5zM0 2h1v3H0zM6 2h1v3H6zM1 5h1v1H1zM5 5h1v1H5zM2 6h3v1H2z'/%3E%3Cpath fill='%23f7d24a' d='M3 1h2v1H3zM2 2h1v1H2zM4 2h2v1H4zM1 3h2v2H1zM4 3h1v2H4zM2 5h1v1H2z'/%3E%3Cpath fill='%23fff6c2' d='M2 1h1v1H2zM1 2h1v1H1z'/%3E%3Cpath fill='%23c98f18' d='M3 2h1v3H3z'/%3E%3Cpath fill='%23e0a42a' d='M5 3h1v2H5zM3 5h2v1H3z'/%3E%3C/svg%3E" alt="">Axoli Coins</span>
-      <h1>Coins for every<br>Axoli cosmetic</h1>
+      <h1><em>Coins</em> for every<br>Axoli cosmetic</h1>
       <p>Buy coins here, then spend them on capes, wings, hats, pets, shields and effects in the Axoli client or the Axoli launcher. Your coins and cosmetics stay on your Minecraft account.</p>
     </div>
     <div class="glass who">
-      <label for="name">Your Minecraft name</label>
+      <label for="name"><svg class="px" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path d="M6 2h4v1h-4zM5 3h1v1h-1zM10 3h1v1h-1zM5 4h1v1h-1zM10 4h1v1h-1zM5 5h1v1h-1zM10 5h1v1h-1zM6 6h4v1h-4zM3 8h10v1h-10zM2 9h1v1h-1zM13 9h1v1h-1zM1 10h1v1h-1zM14 10h1v1h-1zM1 11h1v1h-1zM14 11h1v1h-1zM1 12h1v1h-1zM14 12h1v1h-1zM1 13h14v1h-14z" fill="currentColor"/></svg>Your Minecraft name</label>
       <div class="who-row" id="whoRow">
         <div class="head" id="head"></div>
         <input id="name" autocomplete="username" spellcheck="false" maxlength="16" placeholder="Steve">
@@ -208,10 +290,10 @@
   <section>
     <h2>Good to know</h2>
     <div class="faq">
-      <div class="glass"><h3>Same coins everywhere</h3><p>Your balance belongs to your Minecraft account, so the game and the launcher always show the same coins and cosmetics.</p></div>
-      <div class="glass"><h3>A free cosmetic</h3><p>Link your Discord in the Axoli launcher or on the game's main menu for the Axoli cape and one more cosmetic you choose, free.</p></div>
-      <div class="glass"><h3>Yours for good</h3><p>Coins don't expire, and a cosmetic you buy is yours for good. You can wear it on any server.</p></div>
-      <div class="glass"><h3>Help with a purchase</h3><p>Coins not showing up after a few minutes? Open a ticket in the <a href="https://discord.gg/pU6fFNNepQ" rel="noopener">Axoli Discord</a> with your Tebex receipt.</p></div>
+      <div class="glass"><h3><svg class="px" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path d="M5 1h6v1h-6zM3 2h2v1h-2zM7 2h2v1h-2zM11 2h2v1h-2zM2 3h1v1h-1zM7 3h2v1h-2zM13 3h1v1h-1zM1 4h1v1h-1zM7 4h2v1h-2zM14 4h1v1h-1zM1 5h14v1h-14zM1 6h1v1h-1zM7 6h2v1h-2zM14 6h1v1h-1zM1 7h1v1h-1zM7 7h2v1h-2zM14 7h1v1h-1zM1 8h1v1h-1zM7 8h2v1h-2zM14 8h1v1h-1zM1 9h1v1h-1zM7 9h2v1h-2zM14 9h1v1h-1zM1 10h14v1h-14zM1 11h1v1h-1zM7 11h2v1h-2zM14 11h1v1h-1zM2 12h1v1h-1zM7 12h2v1h-2zM13 12h1v1h-1zM3 13h2v1h-2zM7 13h2v1h-2zM11 13h2v1h-2zM5 14h6v1h-6z" fill="currentColor"/></svg>Same coins everywhere</h3><p>Your balance belongs to your Minecraft account, so the game and the launcher always show the same coins and cosmetics.</p></div>
+      <div class="glass"><h3><svg class="px" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 1h5v1h-5zM10 1h5v1h-5zM1 2h1v1h-1zM5 2h6v1h-6zM14 2h1v1h-1zM1 3h1v1h-1zM14 3h1v1h-1zM1 4h1v1h-1zM14 4h1v1h-1zM1 5h1v1h-1zM14 5h1v1h-1zM1 6h3v1h-3zM12 6h3v1h-3zM3 7h1v1h-1zM12 7h1v1h-1zM3 8h1v1h-1zM12 8h1v1h-1zM3 9h1v1h-1zM12 9h1v1h-1zM3 10h1v1h-1zM12 10h1v1h-1zM3 11h1v1h-1zM12 11h1v1h-1zM3 12h1v1h-1zM12 12h1v1h-1zM3 13h1v1h-1zM12 13h1v1h-1zM3 14h10v1h-10z" fill="currentColor"/></svg>A free cosmetic</h3><p>Link your Discord in the Axoli launcher or on the game's main menu for the Axoli cape and one more cosmetic you choose, free.</p></div>
+      <div class="glass"><h3><svg class="px" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 3h4v1h-4zM10 3h4v1h-4zM1 4h1v1h-1zM6 4h1v1h-1zM9 4h1v1h-1zM14 4h1v1h-1zM1 5h1v1h-1zM7 5h2v1h-2zM14 5h1v1h-1zM1 6h1v1h-1zM14 6h1v1h-1zM1 7h1v1h-1zM14 7h1v1h-1zM2 8h1v1h-1zM13 8h1v1h-1zM3 9h1v1h-1zM12 9h1v1h-1zM4 10h1v1h-1zM11 10h1v1h-1zM5 11h1v1h-1zM10 11h1v1h-1zM6 12h1v1h-1zM9 12h1v1h-1zM7 13h2v1h-2z" fill="currentColor"/></svg>Yours for good</h3><p>Coins don't expire, and a cosmetic you buy is yours for good. You can wear it on any server.</p></div>
+      <div class="glass"><h3><svg class="px" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path d="M7 1h2v1h-2zM5 2h6v1h-6zM4 3h1v1h-1zM11 3h1v1h-1zM3 4h1v1h-1zM12 4h1v1h-1zM3 5h1v1h-1zM12 5h1v1h-1zM3 6h1v1h-1zM12 6h1v1h-1zM3 7h1v1h-1zM12 7h1v1h-1zM3 8h1v1h-1zM12 8h1v1h-1zM3 9h1v1h-1zM12 9h1v1h-1zM2 10h1v1h-1zM13 10h1v1h-1zM1 11h14v1h-14zM6 13h4v1h-4z" fill="currentColor"/></svg>Help with a purchase</h3><p>Coins not showing up after a few minutes? Open a ticket in the <a href="https://discord.gg/pU6fFNNepQ" rel="noopener">Axoli Discord</a> with your Tebex receipt.</p></div>
     </div>
   </section>
 </main>
@@ -466,13 +548,12 @@ prices();
       b.y -= b.s * dt * 3;
       if (b.y < -0.05) { b.y = 1.05; b.x = Math.random(); }
       const x = b.x * innerWidth + Math.sin(now / 900 + b.w) * 6, y = b.y * innerHeight;
-      ctx.beginPath();
-      ctx.arc(x, y, b.r, 0, Math.PI * 2);
+      const s = Math.max(2, Math.round(b.r)) * 2, bx = Math.round(x - s / 2), by = Math.round(y - s / 2);
       ctx.strokeStyle = 'rgba(210, 245, 255, 0.35)';
-      ctx.lineWidth = 1;
-      ctx.stroke();
+      ctx.lineWidth = 2;
+      ctx.strokeRect(bx, by, s, s);
       ctx.fillStyle = 'rgba(255, 255, 255, 0.45)';
-      ctx.fillRect(x - b.r * 0.4, y - b.r * 0.5, Math.max(1, b.r * 0.35), Math.max(1, b.r * 0.35));
+      ctx.fillRect(bx + 2, by + 2, 2, 2);
     }
     if (!document.hidden) requestAnimationFrame(tick); else document.addEventListener('visibilitychange', () => requestAnimationFrame(tick), { once: true });
   };
