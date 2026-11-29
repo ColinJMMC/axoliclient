@@ -10,9 +10,7 @@
 <meta property="og:description" content="The PvP client for Minecraft, made to feel smooth. Free, with its own launcher for Windows.">
 <meta property="og:image" content="assets/game-menu.jpg">
 <link rel="icon" href="assets/axolilogo-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/Minecraft.otf" as="font" type="font/otf" crossorigin>
 <style>
   /* The launcher's ocean look: one sharp turning reef behind the whole page, a depth shade over it, glass
      panels without frosted blur, and the launcher's pink as the one accent gradient. */
@@ -24,7 +22,7 @@
     --accent: #fe9fa3; --accent-rgb: 254, 159, 163; --on-accent: #16121a;
     --grad: linear-gradient(135deg, #fe9fa3 0%, #dd838a 100%);
     --ease: cubic-bezier(.16, 1, .3, 1);
-    --font: 'Inter', 'Segoe UI', system-ui, sans-serif; --display: 'Outfit', 'Inter', 'Segoe UI', sans-serif;
+    --font: 'Minecraft', 'Segoe UI', system-ui, sans-serif; --display: var(--font);
     --mono: 'Cascadia Code', Consolas, ui-monospace, monospace;
     color-scheme: dark;
   }
@@ -66,55 +64,55 @@
 
   /* ------------------------------------------------------------------ top bar */
   /* solid-ish, no frosted blur: the reef moves behind it */
-  header { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid transparent; transition: background 0.3s, border-color 0.3s; }
+  header { position: sticky; top: 0; z-index: 20; border-bottom: 2px solid transparent; transition: background 0.3s, border-color 0.3s; }
   header.scrolled { background: linear-gradient(180deg, rgba(4, 14, 22, 0.94), rgba(4, 14, 22, 0.82)); border-bottom-color: var(--line); }
   header .wrap { display: flex; align-items: center; gap: 14px; height: 68px; }
   .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; }
-  .brand img { width: 36px; height: 36px; border-radius: 9px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4); }
-  .brand strong { font: 800 18px/1 var(--display); letter-spacing: 0.18em; }
+  .brand img { width: 36px; height: 36px; border-radius: 0; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4); }
+  .brand strong { font: 700 16px/1.25 var(--font); letter-spacing: 0; }
   nav { margin-left: auto; display: flex; align-items: center; gap: 2px; }
-  nav a { text-decoration: none; color: var(--muted); font-weight: 600; font-size: 14px; padding: 8px 12px; border-radius: 9px; transition: color 0.15s, background 0.15s; }
+  nav a { text-decoration: none; color: var(--muted); font-weight: 700; font-size: 16px; padding: 8px 12px; border-radius: 0; transition: color 0.15s, background 0.15s; }
   nav a:hover { color: var(--text); background: rgba(150, 215, 255, 0.07); }
   nav .nav-dl { margin-left: 8px; color: var(--on-accent); background: var(--grad); box-shadow: 0 4px 14px rgba(var(--accent-rgb), 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.35); }
   nav .nav-dl:hover { color: var(--on-accent); background: var(--grad); box-shadow: 0 6px 20px rgba(var(--accent-rgb), 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.35); }
 
   /* ------------------------------------------------------------------ hero */
   .hero { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 48px; align-items: center; padding: 72px 0 80px; min-height: calc(100vh - 68px); min-height: calc(100svh - 68px); }
-  .kicker { display: inline-flex; align-items: center; gap: 8px; font: 700 12px/1 var(--font); letter-spacing: 0.14em; text-transform: uppercase; color: var(--soft);
-    padding: 7px 12px; border-radius: 999px; background: rgba(4, 15, 24, 0.6); border: 1px solid var(--line); }
-  .kicker i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px rgba(var(--accent-rgb), 0.8); }
+  .kicker { display: inline-flex; align-items: center; gap: 8px; font: 700 16px/1.25 var(--font); letter-spacing: 0; text-transform: uppercase; color: var(--soft);
+    padding: 7px 12px; border-radius: 0; background: rgba(4, 15, 24, 0.6); border: 2px solid var(--line); }
+  .kicker i { width: 7px; height: 7px; border-radius: 0; background: var(--accent); box-shadow: 0 0 10px rgba(var(--accent-rgb), 0.8); }
   .title { display: flex; align-items: center; gap: 18px; margin: 22px 0 14px; }
-  .title img { width: 76px; height: 76px; border-radius: 18px; box-shadow: 0 10px 34px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.06); }
-  h1 { font: 800 clamp(40px, 6.2vw, 74px)/0.98 var(--display); letter-spacing: 0.04em; margin: 0; text-shadow: 0 4px 30px rgba(0, 0, 0, 0.5); }
-  h1 span { display: block; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .lead { color: var(--soft); font-size: 18px; margin: 0 0 30px; max-width: 520px; text-shadow: 0 2px 16px rgba(0, 0, 0, 0.5); }
+  .title img { width: 76px; height: 76px; border-radius: 0; box-shadow: 0 10px 34px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.06); }
+  h1 { font: 700 64px/1.25 var(--font); letter-spacing: 0; margin: 0; text-shadow: 0 4px 30px rgba(0, 0, 0, 0.5); }
+  h1 span { display: inline; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { color: var(--soft); font-size: 16px; margin: 0 0 30px; max-width: 520px; text-shadow: 0 2px 16px rgba(0, 0, 0, 0.5); }
 
   /* the download button, the launcher's Play button */
-  .dl { position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 14px; height: 68px; padding: 0 28px 0 12px; border-radius: 16px; text-decoration: none;
+  .dl { position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 14px; height: 68px; padding: 0 28px 0 12px; border-radius: 0; text-decoration: none;
     color: var(--on-accent); background: var(--grad); box-shadow: 0 12px 34px rgba(var(--accent-rgb), 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35);
     transition: transform 0.15s, box-shadow 0.2s; }
   .dl::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.45) 50%, transparent 65%); transform: translateX(-120%); transition: transform 0.7s; }
   .dl:hover { transform: translateY(-2px); box-shadow: 0 16px 40px rgba(var(--accent-rgb), 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.35); }
   .dl:hover::after { transform: translateX(120%); }
   .dl:active { transform: translateY(0); }
-  .dl-icon { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; background: rgba(22, 18, 26, 0.12); }
+  .dl-icon { width: 46px; height: 46px; border-radius: 0; display: grid; place-items: center; background: rgba(22, 18, 26, 0.12); }
   .dl-icon svg { width: 24px; height: 24px; }
-  .dl strong { display: block; font: 800 22px/1.05 var(--display); letter-spacing: 0.12em; }
-  .dl small { display: block; font: 600 12.5px/1.3 var(--font); opacity: 0.75; margin-top: 3px; }
+  .dl strong { display: block; font: 700 24px/1.25 var(--font); letter-spacing: 0; }
+  .dl small { display: block; font: 700 16px/1.3 var(--font); opacity: 0.75; margin-top: 3px; }
   .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
-  .btn-ghost { display: inline-flex; align-items: center; gap: 10px; height: 68px; padding: 0 22px; border-radius: 16px; text-decoration: none; font-weight: 700;
-    background: rgba(6, 20, 31, 0.7); border: 1px solid var(--line-2); transition: background 0.15s, border-color 0.15s, transform 0.15s; }
+  .btn-ghost { display: inline-flex; align-items: center; gap: 10px; height: 68px; padding: 0 22px; border-radius: 0; text-decoration: none; font-weight: 700;
+    background: rgba(6, 20, 31, 0.7); border: 2px solid var(--line-2); transition: background 0.15s, border-color 0.15s, transform 0.15s; }
   .btn-ghost:hover { background: rgba(14, 34, 50, 0.8); border-color: rgba(150, 215, 255, 0.32); transform: translateY(-2px); }
   .btn-ghost svg { width: 22px; height: 22px; color: #8b9bff; }
-  .fine { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 18px; color: var(--muted); font-size: 13px; }
+  .fine { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 18px; color: var(--muted); font-size: 16px; }
   .fine span { display: inline-flex; align-items: center; gap: 6px; }
   .fine svg { width: 14px; height: 14px; color: var(--soft); }
 
-  .shot { position: relative; border-radius: 18px; padding: 8px; background: var(--glass); border: 1px solid var(--line);
+  .shot { position: relative; border-radius: 0; padding: 8px; background: var(--glass); border: 2px solid var(--line);
     box-shadow: inset 0 1px 0 rgba(180, 235, 255, 0.06), 0 30px 80px rgba(0, 6, 12, 0.55); }
-  .shot img { border-radius: 12px; width: 100%; height: auto; }
-  .shot .cap { position: absolute; left: 22px; bottom: -14px; font: 700 11px/1 var(--font); letter-spacing: 0.1em; text-transform: uppercase; color: var(--soft);
-    padding: 7px 10px; border-radius: 8px; background: rgba(4, 14, 22, 0.94); border: 1px solid var(--line-2); }
+  .shot img { border-radius: 0; width: 100%; height: auto; }
+  .shot .cap { position: absolute; left: 22px; bottom: -14px; font: 700 16px/1.25 var(--font); letter-spacing: 0; text-transform: uppercase; color: var(--soft);
+    padding: 7px 10px; border-radius: 0; background: rgba(4, 14, 22, 0.94); border: 2px solid var(--line-2); }
   .hero .shot { transform: perspective(1400px) rotateY(-7deg) rotateX(2deg); transition: transform 0.8s var(--ease); }
   .hero .shot:hover { transform: perspective(1400px) rotateY(-2deg) rotateX(0deg); }
 
@@ -122,56 +120,56 @@
   section.wrap { padding-top: 72px; padding-bottom: 8px; }
   .doc > :first-child { margin-top: 0; }
   .doc > :last-child { margin-bottom: 0; }
-  .eyebrow { font: 700 12px/1 var(--font); letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); }
-  h2 { font: 800 clamp(28px, 3.6vw, 40px)/1.1 var(--display); margin: 12px 0 12px; letter-spacing: 0.01em; }
-  .sub { color: var(--soft); margin: 0; max-width: 640px; font-size: 16.5px; }
-  h3 { font: 700 17px/1.3 var(--display); margin: 0 0 6px; letter-spacing: 0.01em; }
-  .glass { background: var(--glass); border: 1px solid var(--line); border-radius: 18px; box-shadow: inset 0 1px 0 rgba(180, 235, 255, 0.06), 0 12px 32px rgba(0, 8, 16, 0.32); }
+  .eyebrow { font: 700 16px/1.25 var(--font); letter-spacing: 0; text-transform: uppercase; color: var(--accent); }
+  h2 { font: 700 32px/1.25 var(--font); margin: 12px 0 12px; letter-spacing: 0; }
+  .sub { color: var(--soft); margin: 0; max-width: 640px; font-size: 16px; }
+  h3 { font: 700 16px/1.3 var(--font); margin: 0 0 6px; letter-spacing: 0; }
+  .glass { background: var(--glass); border: 2px solid var(--line); border-radius: 0; box-shadow: inset 0 1px 0 rgba(180, 235, 255, 0.06), 0 12px 32px rgba(0, 8, 16, 0.32); }
 
   .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 30px; }
   .feature { padding: 22px; transition: transform 0.25s var(--ease), border-color 0.2s, box-shadow 0.25s; }
   .feature:hover { transform: translateY(-4px); border-color: rgba(var(--accent-rgb), 0.38);
     box-shadow: inset 0 1px 0 rgba(180, 235, 255, 0.08), 0 18px 44px rgba(0, 8, 16, 0.45), 0 0 0 1px rgba(var(--accent-rgb), 0.12), 0 10px 34px rgba(var(--accent-rgb), 0.12); }
-  .feature p { margin: 0; color: var(--muted); font-size: 14.5px; }
-  .ico { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 14px; color: var(--accent);
+  .feature p { margin: 0; color: var(--muted); font-size: 16px; }
+  .ico { width: 42px; height: 42px; border-radius: 0; display: grid; place-items: center; margin-bottom: 14px; color: var(--accent);
     background: linear-gradient(160deg, rgba(var(--accent-rgb), 0.2), rgba(var(--accent-rgb), 0.05) 70%); box-shadow: inset 0 0 0 1px rgba(var(--accent-rgb), 0.28); }
   .ico svg { width: 21px; height: 21px; }
 
   .split { display: grid; grid-template-columns: 1fr 1.1fr; gap: 48px; align-items: center; }
   .ticks { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 12px; }
   .ticks li { display: grid; grid-template-columns: 26px 1fr; gap: 10px; color: var(--soft); }
-  .ticks li::before { content: ''; width: 20px; height: 20px; margin-top: 3px; border-radius: 6px; background: rgba(var(--accent-rgb), 0.16) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='%23fe9fa3' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px no-repeat; }
+  .ticks li::before { content: ''; width: 20px; height: 20px; margin-top: 3px; border-radius: 0; background: rgba(var(--accent-rgb), 0.16) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='%23fe9fa3' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px no-repeat; }
   .ticks strong { color: var(--text); }
 
   /* get it: three steps and the download again */
   .get { padding: 34px; display: grid; grid-template-columns: 1fr auto; gap: 28px 40px; align-items: center;
     background: radial-gradient(80% 140% at 100% 0%, rgba(var(--accent-rgb), 0.12), transparent 60%), var(--glass-strong); }
   .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 22px; grid-column: 1 / -1; }
-  .step { padding: 18px; border-radius: 14px; background: rgba(3, 13, 21, 0.55); border: 1px solid var(--line); }
-  .step b { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; margin-bottom: 10px; font: 800 14px var(--display);
+  .step { padding: 18px; border-radius: 0; background: rgba(3, 13, 21, 0.55); border: 2px solid var(--line); }
+  .step b { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 0; margin-bottom: 10px; font: 700 16px/1.25 var(--font);
     color: var(--on-accent); background: var(--grad); }
-  .step p { margin: 0; color: var(--muted); font-size: 14px; }
-  .smart { display: flex; gap: 12px; align-items: flex-start; margin-top: 14px; padding: 14px 16px; border-radius: 14px; grid-column: 1 / -1;
-    background: rgba(251, 191, 36, 0.07); border: 1px solid rgba(251, 191, 36, 0.24); color: var(--soft); font-size: 14px; }
+  .step p { margin: 0; color: var(--muted); font-size: 16px; }
+  .smart { display: flex; gap: 12px; align-items: flex-start; margin-top: 14px; padding: 14px 16px; border-radius: 0; grid-column: 1 / -1;
+    background: rgba(251, 191, 36, 0.07); border: 2px solid rgba(251, 191, 36, 0.24); color: var(--soft); font-size: 16px; }
   .smart svg { flex-shrink: 0; width: 20px; height: 20px; color: #fbbf24; margin-top: 1px; }
   .smart strong { color: var(--text); }
-  .get > div > h3, .solo > h3 { font-size: clamp(22px, 2.6vw, 28px); margin: 10px 0 8px; }
+  .get > div > h3, .solo > h3 { font-size: 24px; margin: 10px 0 8px; }
   .dl-col { display: flex; flex-direction: column; align-items: center; gap: 10px; }
-  .os-more { margin: 0; color: var(--muted); font-size: 13px; text-align: center; }
-  .os-more a { color: var(--soft); font-weight: 600; margin-left: 8px; }
+  .os-more { margin: 0; color: var(--muted); font-size: 16px; text-align: center; }
+  .os-more a { color: var(--soft); font-weight: 700; margin-left: 8px; }
   .os-more a:hover { color: var(--accent); }
-  .tag { display: inline-flex; align-items: center; gap: 7px; font: 700 11px/1 var(--font); letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent);
-    padding: 6px 10px; border-radius: 999px; background: rgba(var(--accent-rgb), 0.1); border: 1px solid rgba(var(--accent-rgb), 0.26); }
+  .tag { display: inline-flex; align-items: center; gap: 7px; font: 700 16px/1.25 var(--font); letter-spacing: 0; text-transform: uppercase; color: var(--accent);
+    padding: 6px 10px; border-radius: 0; background: rgba(var(--accent-rgb), 0.1); border: 2px solid rgba(var(--accent-rgb), 0.26); }
   .tag.cool { color: #8fd8ff; background: rgba(120, 205, 255, 0.08); border-color: rgba(120, 205, 255, 0.24); }
 
   /* the download counter: launcher and standalone together, from GitHub's own counts */
-  .count { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 20px 0 0; padding: 10px 16px; border-radius: 14px;
-    background: rgba(4, 15, 24, 0.6); border: 1px solid var(--line); color: var(--muted); font-size: 14px; }
-  .count b { font: 800 24px/1 var(--display); letter-spacing: 0.02em; color: var(--text); font-variant-numeric: tabular-nums; }
-  .count .split-n { color: var(--faint); font-size: 13px; }
+  .count { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 20px 0 0; padding: 10px 16px; border-radius: 0;
+    background: rgba(4, 15, 24, 0.6); border: 2px solid var(--line); color: var(--muted); font-size: 16px; }
+  .count b { font: 700 24px/1.25 var(--font); letter-spacing: 0; color: var(--text); font-variant-numeric: tabular-nums; }
+  .count .split-n { color: var(--faint); font-size: 16px; }
   .count .split-n i { font-style: normal; color: var(--soft); font-variant-numeric: tabular-nums; }
   .fine .n { color: var(--soft); font-weight: 700; font-variant-numeric: tabular-nums; }
-  .alt { display: inline-block; margin-top: 14px; color: var(--soft); font-size: 14px; text-decoration: none; border-bottom: 1px dashed rgba(188, 211, 224, 0.4); padding-bottom: 1px; }
+  .alt { display: inline-block; margin-top: 14px; color: var(--soft); font-size: 16px; text-decoration: none; border-bottom: 2px dashed rgba(188, 211, 224, 0.4); padding-bottom: 1px; }
   .alt:hover { color: var(--text); border-bottom-color: var(--accent); }
   .get, .solo { margin-top: 18px; }
 
@@ -179,30 +177,30 @@
   .solo { padding: 34px; background: radial-gradient(80% 140% at 0% 0%, rgba(120, 205, 255, 0.09), transparent 60%), var(--glass-strong); }
   .solo > p { color: var(--soft); margin: 0; max-width: 700px; }
   .vers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 24px; }
-  .ver { display: flex; flex-direction: column; gap: 4px; padding: 18px; border-radius: 14px; background: rgba(3, 13, 21, 0.55); border: 1px solid var(--line);
+  .ver { display: flex; flex-direction: column; gap: 4px; padding: 18px; border-radius: 0; background: rgba(3, 13, 21, 0.55); border: 2px solid var(--line);
     transition: border-color 0.2s, transform 0.25s var(--ease); }
   .ver:hover { border-color: rgba(var(--accent-rgb), 0.38); transform: translateY(-3px); }
-  .ver-mc { font: 800 26px/1.1 var(--display); letter-spacing: 0.02em; }
-  .ver-meta { color: var(--muted); font-size: 13px; }
-  .ver-dl { display: flex; align-items: center; gap: 10px; margin-top: 12px; height: 46px; padding: 0 16px 0 8px; border-radius: 12px; text-decoration: none;
-    color: var(--on-accent); background: var(--grad); font-weight: 700; font-size: 14px;
+  .ver-mc { font: 700 24px/1.25 var(--font); letter-spacing: 0; }
+  .ver-meta { color: var(--muted); font-size: 16px; }
+  .ver-dl { display: flex; align-items: center; gap: 10px; margin-top: 12px; height: 46px; padding: 0 16px 0 8px; border-radius: 0; text-decoration: none;
+    color: var(--on-accent); background: var(--grad); font-weight: 700; font-size: 16px;
     box-shadow: 0 8px 22px rgba(var(--accent-rgb), 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.35); transition: box-shadow 0.2s; }
   .ver-dl:hover { box-shadow: 0 10px 28px rgba(var(--accent-rgb), 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.35); }
-  .ver-dl span { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; background: rgba(22, 18, 26, 0.12); }
+  .ver-dl span { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 0; background: rgba(22, 18, 26, 0.12); }
   .ver-dl svg { width: 18px; height: 18px; }
-  .ver-dl small { margin-left: auto; font-weight: 600; font-size: 12px; opacity: 0.7; }
-  .ver-api { margin-top: 8px; color: var(--muted); font-size: 13px; text-decoration: none; }
+  .ver-dl small { margin-left: auto; font-weight: 700; font-size: 16px; opacity: 0.7; }
+  .ver-api { margin-top: 8px; color: var(--muted); font-size: 16px; text-decoration: none; }
   .ver-api:hover { color: var(--accent); }
-  .ver-api code { font-size: 12px; }
+  .ver-api code { font-size: 16px; }
   .solo .steps { margin-top: 14px; }
   .step a { color: var(--accent); }
-  .built { margin-top: 14px; padding: 16px 18px; border-radius: 14px; background: rgba(var(--accent-rgb), 0.06); border: 1px solid rgba(var(--accent-rgb), 0.2); color: var(--soft); font-size: 14px; }
+  .built { margin-top: 14px; padding: 16px 18px; border-radius: 0; background: rgba(var(--accent-rgb), 0.06); border: 2px solid rgba(var(--accent-rgb), 0.2); color: var(--soft); font-size: 16px; }
   .built strong { color: var(--text); }
   .built ul { margin: 10px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
-  .built li { padding: 4px 10px; border-radius: 8px; background: rgba(3, 13, 21, 0.6); border: 1px solid var(--line); color: var(--text); font-size: 13px; font-weight: 600; }
+  .built li { padding: 4px 10px; border-radius: 0; background: rgba(3, 13, 21, 0.6); border: 2px solid var(--line); color: var(--text); font-size: 16px; font-weight: 700; }
   .built p { margin: 10px 0 0; }
   .solo-foot { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
-  .solo-foot div { padding: 14px 16px; border-radius: 14px; background: rgba(3, 13, 21, 0.45); border: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+  .solo-foot div { padding: 14px 16px; border-radius: 0; background: rgba(3, 13, 21, 0.45); border: 2px solid var(--line); color: var(--muted); font-size: 16px; }
   .solo-foot strong { color: var(--text); }
   .solo-foot a { color: var(--accent); }
 
@@ -214,22 +212,22 @@
   .doc li { margin-bottom: 8px; }
   .doc li::marker { color: var(--accent); font-weight: 700; }
   .doc strong { color: var(--text); }
-  code { font-family: var(--mono); font-size: 0.86em; background: rgba(150, 215, 255, 0.08); border: 1px solid var(--line); padding: 1px 6px; border-radius: 6px; word-break: break-word; color: #d6eef9; }
-  .table { overflow-x: auto; margin-top: 12px; border-radius: 14px; border: 1px solid var(--line); background: rgba(3, 13, 21, 0.5); }
-  table { width: 100%; border-collapse: collapse; font-size: 14.5px; min-width: 480px; }
-  th, td { text-align: left; vertical-align: top; padding: 12px 16px; border-bottom: 1px solid var(--line); color: var(--soft); }
+  code { font-family: var(--mono); font-size: 0.86em; background: rgba(150, 215, 255, 0.08); border: 2px solid var(--line); padding: 1px 6px; border-radius: 0; word-break: break-word; color: #d6eef9; }
+  .table { overflow-x: auto; margin-top: 12px; border-radius: 0; border: 2px solid var(--line); background: rgba(3, 13, 21, 0.5); }
+  table { width: 100%; border-collapse: collapse; font-size: 16px; min-width: 480px; }
+  th, td { text-align: left; vertical-align: top; padding: 12px 16px; border-bottom: 2px solid var(--line); color: var(--soft); }
   tr:last-child td { border-bottom: 0; }
-  th { color: var(--muted); font-weight: 700; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; background: rgba(150, 215, 255, 0.04); }
-  .note { margin-top: 22px; padding: 14px 18px; border-radius: 14px; background: rgba(var(--accent-rgb), 0.07); border: 1px solid rgba(var(--accent-rgb), 0.22); color: var(--soft); font-size: 14.5px; }
+  th { color: var(--muted); font-weight: 700; font-size: 16px; letter-spacing: 0; text-transform: uppercase; background: rgba(150, 215, 255, 0.04); }
+  .note { margin-top: 22px; padding: 14px 18px; border-radius: 0; background: rgba(var(--accent-rgb), 0.07); border: 2px solid rgba(var(--accent-rgb), 0.22); color: var(--soft); font-size: 16px; }
   .doc a, .note a { color: var(--accent); }
 
   .contact { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 28px 32px;
     background: radial-gradient(70% 160% at 0% 0%, rgba(88, 101, 242, 0.18), transparent 60%), var(--glass); }
   .contact p { margin: 0; color: var(--soft); }
 
-  footer { margin-top: 30px; padding: 28px 0 44px; color: var(--faint); font-size: 13px; border-top: 1px solid var(--line); background: linear-gradient(180deg, transparent, rgba(2, 8, 14, 0.55)); }
+  footer { margin-top: 30px; padding: 28px 0 44px; color: var(--faint); font-size: 16px; border-top: 2px solid var(--line); background: linear-gradient(180deg, transparent, rgba(2, 8, 14, 0.55)); }
   footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: space-between; align-items: center; }
-  footer nav a { font-size: 13px; padding: 6px 8px; }
+  footer nav a { font-size: 16px; padding: 6px 8px; }
 
   /* things rise in as they come into view, like the launcher's pages */
   .rise { opacity: 0; transform: translateY(22px); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); }
@@ -248,8 +246,8 @@
     .wrap { padding: 0 16px; }
     header .wrap { height: 60px; }
     .brand strong { font-size: 16px; }
-    .title img { width: 58px; height: 58px; border-radius: 14px; }
-    .lead { font-size: 16.5px; }
+    .title img { width: 58px; height: 58px; border-radius: 0; }
+    .lead { font-size: 16px; }
     .features, .steps, .vers, .solo-foot { grid-template-columns: 1fr; }
     .dl { width: 100%; }
     .btn-ghost { width: 100%; justify-content: center; height: 56px; }
@@ -263,6 +261,114 @@
     .rays i { animation: none; }
     .rise { opacity: 1; transform: none; transition: none; }
     .feature, .dl, .btn-ghost, .hero .shot, .ver { transition: none; }
+  }
+
+  /* ------------------------------------------------------------------ the blocky look of the launcher and the game */
+  @font-face { font-family: 'Minecraft'; src: url(assets/fonts/Minecraft.otf) format('opentype'); font-weight: 400; font-style: normal; font-display: swap; }
+  @font-face { font-family: 'Minecraft'; src: url(assets/fonts/Minecraft-Bold.otf) format('opentype'); font-weight: 700; font-style: normal; font-display: swap; }
+  :root { --n4: polygon(4px 0, calc(100% - 4px) 0, calc(100% - 4px) 4px, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 4px calc(100% - 4px), 0 calc(100% - 4px), 0 4px, 4px 4px); --n2: polygon(2px 0, calc(100% - 2px) 0, calc(100% - 2px) 2px, 100% 2px, 100% calc(100% - 2px), calc(100% - 2px) calc(100% - 2px), calc(100% - 2px) 100%, 2px 100%, 2px calc(100% - 2px), 0 calc(100% - 2px), 0 2px, 2px 2px); }
+  body { font: 400 16px/1.5 var(--font); font-synthesis: none; -webkit-font-smoothing: none; text-rendering: optimizeSpeed; }
+  strong, b, th { font-weight: 700; }
+  em { font-style: normal; color: var(--text); }
+  code { font-family: var(--font); font-size: 1em; padding: 0 6px; }
+  .px { width: 16px; height: 16px; flex: none; }
+
+  /* square corners with one pixel step taken out, like the game's panels */
+  .glass, .shot, .dl, .btn-ghost, .step, .ver, .smart, .built, .note, .table, .solo-foot div, .count { clip-path: var(--n4); }
+  nav a, .kicker, .tag, .ico, .dl-icon, .step b, .ver-dl, .ver-dl span, .fine > span, .built li, .shot .cap, code { clip-path: var(--n2); }
+  .glass, .shot { box-shadow: none; }
+  .shot { padding: 6px; background: rgba(6, 20, 31, 0.86); }
+  .shot .cap { left: 18px; bottom: 18px; padding: 8px 10px; }
+
+  /* top bar */
+  header .wrap { height: 64px; }
+  .brand img { width: 32px; height: 32px; }
+  .brand strong { font: 700 24px/1 var(--font); letter-spacing: 4px; }
+  nav { gap: 4px; }
+  nav a { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px; font-weight: 400; }
+  nav a .px { color: var(--accent); }
+  nav .nav-dl { font-weight: 700; box-shadow: inset 0 -4px 0 rgba(22, 18, 26, 0.2), inset 0 2px 0 rgba(255, 255, 255, 0.35); }
+  nav .nav-dl:hover { box-shadow: inset 0 -4px 0 rgba(22, 18, 26, 0.2), inset 0 2px 0 rgba(255, 255, 255, 0.5); }
+  nav .nav-dl .px { color: inherit; }
+  header.scrolled { background: rgba(4, 14, 22, 0.94); }
+
+  /* the top of the page: everything in the middle, the game underneath */
+  .hero { display: flex; flex-direction: column; align-items: center; gap: 48px; text-align: center; min-height: 0; padding-top: 56px; padding-bottom: 16px; }
+  .hero > div:first-child { display: flex; flex-direction: column; align-items: center; }
+  .kicker { height: 32px; padding: 0 12px; background: rgba(4, 15, 24, 0.78); }
+  .kicker i { width: 8px; height: 8px; box-shadow: none; }
+  .title { gap: 24px; margin: 24px 0 16px; }
+  .title img { width: 96px; height: 96px; box-shadow: none; }
+  h1 { font: 700 64px/1 var(--font); letter-spacing: 6px; text-align: left; text-shadow: 0 4px 0 rgba(0, 0, 0, 0.35); }
+  h1 span { -webkit-background-clip: border-box; background-clip: border-box; background: none; color: var(--accent); }
+  .lead { margin: 0 auto 32px; max-width: 640px; }
+  .cta { justify-content: center; gap: 16px; }
+  .dl { height: 64px; padding: 0 28px 0 8px; gap: 16px; text-align: left; box-shadow: inset 0 -6px 0 rgba(22, 18, 26, 0.2), inset 0 3px 0 rgba(255, 255, 255, 0.4); }
+  .dl:hover { box-shadow: inset 0 -6px 0 rgba(22, 18, 26, 0.2), inset 0 3px 0 rgba(255, 255, 255, 0.55); }
+  .dl::after { display: none; }
+  .dl-icon { width: 48px; height: 48px; background: rgba(22, 18, 26, 0.16); }
+  .dl-icon svg { width: 32px; height: 32px; }
+  .dl strong { font: 700 24px/1 var(--font); letter-spacing: 3px; }
+  .dl small { margin-top: 4px; opacity: 0.8; font-weight: 400; }
+  .btn-ghost { height: 64px; padding: 0 24px; background: rgba(6, 20, 31, 0.82); }
+  .btn-ghost svg { width: 24px; height: 24px; }
+  .alt { margin-top: 20px; border-bottom-style: solid; }
+  /* the facts as a row of hotbar slots */
+  .fine { justify-content: center; gap: 8px; margin-top: 28px; color: var(--soft); }
+  .fine > span { height: 48px; padding: 0 16px 0 8px; gap: 10px; background: rgba(4, 15, 24, 0.82); border: 2px solid var(--line-2); }
+  .fine > span > .px { width: 32px; height: 32px; color: var(--accent); }
+  .hero .shot { width: 100%; max-width: 1060px; transform: none; }
+  .hero .shot:hover { transform: none; }
+
+  /* sections */
+  .eyebrow { display: inline-flex; align-items: center; gap: 10px; }
+  .eyebrow::before { content: ''; width: 8px; height: 8px; background: var(--accent); }
+  h2 { font: 700 32px/1.25 var(--font); margin: 12px 0; }
+  h3 { font: 700 16px/1.5 var(--font); }
+  .sub { max-width: 700px; }
+  .feature { display: grid; grid-template-columns: 48px 1fr; column-gap: 16px; row-gap: 12px; align-items: center; padding: 20px; }
+  .feature h3 { margin: 0; }
+  .feature p { grid-column: 1 / -1; }
+  .feature:hover { transform: translateY(-4px); box-shadow: none; border-color: rgba(var(--accent-rgb), 0.6); }
+  .ico { width: 48px; height: 48px; margin: 0; box-shadow: none; background: rgba(var(--accent-rgb), 0.14); }
+  .ico svg { width: 32px; height: 32px; }
+  .ticks li { grid-template-columns: 16px 1fr; gap: 12px; }
+  .ticks li::before { width: 16px; height: 16px; margin-top: 4px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath d='M12 4h2v1h-2zM11 5h2v1h-2zM10 6h2v1h-2zM9 7h2v1h-2zM2 8h2v1h-2zM8 8h2v1h-2zM3 9h2v1h-2zM7 9h2v1h-2zM4 10h4v1h-4zM5 11h2v1h-2z' fill='%23fe9fa3'/%3E%3C/svg%3E") center / 16px no-repeat; }
+  .get > div > h3, .solo > h3 { font: 700 24px/1.25 var(--font); }
+  .step b { width: 32px; height: 32px; font: 700 16px/1 var(--font); }
+  .smart svg { width: 32px; height: 32px; margin-top: 0; }
+  .tag, .tag.cool { height: 28px; padding: 0 10px; }
+  .count { padding: 8px 16px; background: rgba(4, 15, 24, 0.82); }
+  .count b { font: 700 24px/1 var(--font); }
+  .ver-mc { font: 700 32px/1.1 var(--font); }
+  .ver-dl { height: 48px; padding: 0 16px 0 8px; box-shadow: inset 0 -4px 0 rgba(22, 18, 26, 0.2), inset 0 2px 0 rgba(255, 255, 255, 0.4); }
+  .ver-dl:hover { box-shadow: inset 0 -4px 0 rgba(22, 18, 26, 0.2), inset 0 2px 0 rgba(255, 255, 255, 0.55); }
+  .ver-dl span { width: 32px; height: 32px; }
+  .ver-dl svg { width: 16px; height: 16px; }
+  .doc li::marker { font-weight: 400; }
+  th { font-weight: 700; }
+  footer nav a { height: 32px; }
+
+  @media (max-width: 980px) {
+    h1 { font-size: 48px; letter-spacing: 4px; }
+    .title img { width: 64px; height: 64px; }
+  }
+  @media (max-width: 720px) {
+    header .wrap { height: 56px; }
+    .brand strong { font-size: 16px; letter-spacing: 3px; }
+    nav a .px { display: none; }
+    nav .nav-dl .px { display: block; }
+    .hero { gap: 32px; padding-top: 32px; }
+    .hero > div:first-child { max-width: 100%; }
+    .kicker { height: auto; padding: 6px 12px; line-height: 1.5; }
+    .title { gap: 12px; }
+    .title img { width: 48px; height: 48px; }
+    h1 { font-size: 32px; letter-spacing: 2px; }
+    h1 span { display: block; }
+    h2 { font-size: 24px; }
+    .btn-ghost { height: 56px; }
+    .fine > span { flex: 1 1 100%; }
+    .shot .cap { left: 12px; bottom: 12px; }
   }
 </style>
 </head>
@@ -281,12 +387,12 @@
       <strong>AXOLI</strong>
     </a>
     <nav>
-      <a href="#features">Features</a>
-      <a href="#launcher">Launcher</a>
-      <a href="#data">Privacy</a>
-      <a href="store/">Store</a>
+      <a href="#features"><svg class="px" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path d="M7 1h2v1h-2zM7 2h2v1h-2zM6 3h1v1h-1zM9 3h1v1h-1zM6 4h1v1h-1zM9 4h1v1h-1zM1 5h5v1h-5zM10 5h5v1h-5zM1 6h1v1h-1zM14 6h1v1h-1zM2 7h2v1h-2zM12 7h2v1h-2zM4 8h1v1h-1zM11 8h1v1h-1zM3 9h1v1h-1zM12 9h1v1h-1zM3 10h1v1h-1zM7 10h2v1h-2zM12 10h1v1h-1zM2 11h1v1h-1zM5 11h2v1h-2zM9 11h2v1h-2zM13 11h1v1h-1zM2 12h3v1h-3zM11 12h3v1h-3z" fill="currentColor"/></svg>Features</a>
+      <a href="#launcher"><svg class="px" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path d="M7 1h2v1h-2zM6 2h1v1h-1zM9 2h1v1h-1zM5 3h1v1h-1zM10 3h1v1h-1zM4 4h1v1h-1zM11 4h1v1h-1zM3 5h1v1h-1zM12 5h1v1h-1zM2 6h1v1h-1zM13 6h1v1h-1zM1 7h3v1h-3zM12 7h3v1h-3zM3 8h1v1h-1zM12 8h1v1h-1zM3 9h1v1h-1zM6 9h4v1h-4zM12 9h1v1h-1zM3 10h1v1h-1zM6 10h1v1h-1zM9 10h1v1h-1zM12 10h1v1h-1zM3 11h1v1h-1zM6 11h1v1h-1zM9 11h1v1h-1zM12 11h1v1h-1zM3 12h1v1h-1zM6 12h1v1h-1zM9 12h1v1h-1zM12 12h1v1h-1zM3 13h4v1h-4zM9 13h4v1h-4z" fill="currentColor"/></svg>Launcher</a>
+      <a href="#data"><svg class="px" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 1h14v1h-14zM1 2h1v1h-1zM14 2h1v1h-1zM1 3h1v1h-1zM14 3h1v1h-1zM1 4h1v1h-1zM14 4h1v1h-1zM1 5h1v1h-1zM14 5h1v1h-1zM1 6h1v1h-1zM14 6h1v1h-1zM1 7h1v1h-1zM14 7h1v1h-1zM2 8h1v1h-1zM13 8h1v1h-1zM2 9h1v1h-1zM13 9h1v1h-1zM3 10h1v1h-1zM12 10h1v1h-1zM4 11h1v1h-1zM11 11h1v1h-1zM5 12h2v1h-2zM9 12h2v1h-2zM7 13h2v1h-2z" fill="currentColor"/></svg>Privacy</a>
+      <a href="store/"><svg class="px" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path d="M7 1h2v1h-2zM5 2h2v1h-2zM9 2h2v1h-2zM3 3h2v1h-2zM11 3h2v1h-2zM1 4h2v1h-2zM13 4h2v1h-2zM1 5h1v1h-1zM3 5h2v1h-2zM11 5h2v1h-2zM14 5h1v1h-1zM1 6h1v1h-1zM5 6h2v1h-2zM9 6h2v1h-2zM14 6h1v1h-1zM1 7h1v1h-1zM7 7h2v1h-2zM14 7h1v1h-1zM1 8h1v1h-1zM7 8h2v1h-2zM14 8h1v1h-1zM1 9h1v1h-1zM7 9h2v1h-2zM14 9h1v1h-1zM1 10h1v1h-1zM7 10h2v1h-2zM14 10h1v1h-1zM1 11h2v1h-2zM7 11h2v1h-2zM13 11h2v1h-2zM3 12h2v1h-2zM7 12h2v1h-2zM11 12h2v1h-2zM5 13h6v1h-6zM7 14h2v1h-2z" fill="currentColor"/></svg>Store</a>
       <a class="keep" href="https://discord.gg/pU6fFNNepQ" rel="noopener">Discord</a>
-      <a class="nav-dl keep" href="#download">Download</a>
+      <a class="nav-dl keep" href="#download"><svg class="px" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path d="M7 1h2v1h-2zM7 2h2v1h-2zM7 3h2v1h-2zM7 4h2v1h-2zM7 5h2v1h-2zM3 6h2v1h-2zM7 6h2v1h-2zM11 6h2v1h-2zM4 7h2v1h-2zM7 7h2v1h-2zM10 7h2v1h-2zM5 8h6v1h-6zM6 9h4v1h-4zM7 10h2v1h-2zM2 12h12v1h-12zM2 13h12v1h-12z" fill="currentColor"/></svg>Download</a>
     </nav>
   </div>
 </header>
@@ -297,12 +403,12 @@
       <span class="kicker"><i></i>Minecraft: Java Edition 26.3 · 1.21.11 · 1.21.4</span>
       <div class="title">
         <img src="assets/axolilogo.png" alt="Axoli logo" width="76" height="76">
-        <h1>AXOLI<span>CLIENT</span></h1>
+        <h1>AXOLI <span>CLIENT</span></h1>
       </div>
       <p class="lead">The PvP client for Minecraft, made to feel smooth. A movable HUD, PvP tools, a minimap, replays and cosmetics, with its own launcher that sets it all up for you.</p>
       <div class="cta">
         <a class="dl" href="https://github.com/ColinJMMC/axoliclient/releases/latest/download/AxoliLauncher-Setup.exe" data-asset="AxoliLauncher-Setup.exe" data-main-dl="os" rel="noopener">
-          <span class="dl-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7 10.5l5 5 5-5"/><path d="M5 20h14"/></svg></span>
+          <span class="dl-icon"><svg class="px" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path d="M7 1h2v1h-2zM7 2h2v1h-2zM7 3h2v1h-2zM7 4h2v1h-2zM7 5h2v1h-2zM3 6h2v1h-2zM7 6h2v1h-2zM11 6h2v1h-2zM4 7h2v1h-2zM7 7h2v1h-2zM10 7h2v1h-2zM5 8h6v1h-6zM6 9h4v1h-4zM7 10h2v1h-2zM2 12h12v1h-12zM2 13h12v1h-12z" fill="currentColor"/></svg></span>
           <span><strong>DOWNLOAD</strong><small>Axoli Launcher for Windows</small></span>
         </a>
         <a class="btn-ghost" href="https://discord.gg/pU6fFNNepQ" rel="noopener">
@@ -312,10 +418,10 @@
       </div>
       <a class="alt" href="#standalone">Using your own launcher? Download just the mod</a>
       <div class="fine">
-        <span data-dl-inline hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7 10.5l5 5 5-5"/><path d="M5 20h14"/></svg><span class="n" data-dl-total></span> downloads</span>
-        <span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5l7.5-1v7H3zM11.5 4.4L21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"/></svg><span data-os-list>Windows 10 and 11</span></span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9"/><path d="M2 7h20v5H2z"/><path d="M12 21V7"/><path d="M12 7H8a2.5 2.5 0 1 1 0-5c3 0 4 5 4 5zM12 7h4a2.5 2.5 0 1 0 0-5c-3 0-4 5-4 5z"/></svg>Free</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>Updates itself</span>
+        <span data-dl-inline hidden><svg class="px" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path d="M7 1h2v1h-2zM7 2h2v1h-2zM7 3h2v1h-2zM7 4h2v1h-2zM7 5h2v1h-2zM3 6h2v1h-2zM7 6h2v1h-2zM11 6h2v1h-2zM4 7h2v1h-2zM7 7h2v1h-2zM10 7h2v1h-2zM5 8h6v1h-6zM6 9h4v1h-4zM7 10h2v1h-2zM2 12h12v1h-12zM2 13h12v1h-12z" fill="currentColor"/></svg><span class="n" data-dl-total></span> downloads</span>
+        <span><svg class="px" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 1h6v1h-6zM9 1h6v1h-6zM1 2h1v1h-1zM6 2h1v1h-1zM9 2h1v1h-1zM14 2h1v1h-1zM1 3h1v1h-1zM6 3h1v1h-1zM9 3h1v1h-1zM14 3h1v1h-1zM1 4h1v1h-1zM6 4h1v1h-1zM9 4h1v1h-1zM14 4h1v1h-1zM1 5h1v1h-1zM6 5h1v1h-1zM9 5h1v1h-1zM14 5h1v1h-1zM1 6h6v1h-6zM9 6h6v1h-6zM1 9h6v1h-6zM9 9h6v1h-6zM1 10h1v1h-1zM6 10h1v1h-1zM9 10h1v1h-1zM14 10h1v1h-1zM1 11h1v1h-1zM6 11h1v1h-1zM9 11h1v1h-1zM14 11h1v1h-1zM1 12h1v1h-1zM6 12h1v1h-1zM9 12h1v1h-1zM14 12h1v1h-1zM1 13h1v1h-1zM6 13h1v1h-1zM9 13h1v1h-1zM14 13h1v1h-1zM1 14h6v1h-6zM9 14h6v1h-6z" fill="currentColor"/></svg><span data-os-list>Windows 10 and 11</span></span>
+        <span><svg class="px" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 3h4v1h-4zM10 3h4v1h-4zM1 4h1v1h-1zM6 4h1v1h-1zM9 4h1v1h-1zM14 4h1v1h-1zM1 5h1v1h-1zM7 5h2v1h-2zM14 5h1v1h-1zM1 6h1v1h-1zM14 6h1v1h-1zM1 7h1v1h-1zM14 7h1v1h-1zM2 8h1v1h-1zM13 8h1v1h-1zM3 9h1v1h-1zM12 9h1v1h-1zM4 10h1v1h-1zM11 10h1v1h-1zM5 11h1v1h-1zM10 11h1v1h-1zM6 12h1v1h-1zM9 12h1v1h-1zM7 13h2v1h-2z" fill="currentColor"/></svg>Free</span>
+        <span><svg class="px" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path d="M12 4h2v1h-2zM11 5h2v1h-2zM10 6h2v1h-2zM9 7h2v1h-2zM2 8h2v1h-2zM8 8h2v1h-2zM3 9h2v1h-2zM7 9h2v1h-2zM4 10h4v1h-4zM5 11h2v1h-2z" fill="currentColor"/></svg>Updates itself</span>
       </div>
     </div>
     <div class="shot rise">
@@ -332,32 +438,32 @@
     </div>
     <div class="features">
       <div class="glass feature rise">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h4M7 13h2M15 15h2"/></svg></div>
+        <div class="ico"><svg class="px" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 2h14v1h-14zM1 3h1v1h-1zM14 3h1v1h-1zM1 4h1v1h-1zM14 4h1v1h-1zM1 5h14v1h-14zM1 6h1v1h-1zM5 6h1v1h-1zM14 6h1v1h-1zM1 7h1v1h-1zM5 7h1v1h-1zM14 7h1v1h-1zM1 8h1v1h-1zM5 8h1v1h-1zM14 8h1v1h-1zM1 9h1v1h-1zM5 9h1v1h-1zM14 9h1v1h-1zM1 10h1v1h-1zM5 10h1v1h-1zM14 10h1v1h-1zM1 11h1v1h-1zM5 11h1v1h-1zM14 11h1v1h-1zM1 12h1v1h-1zM5 12h1v1h-1zM14 12h1v1h-1zM1 13h14v1h-14z" fill="currentColor"/></svg></div>
         <h3>A HUD you place yourself</h3>
         <p>FPS, CPS, armour, potions, keystrokes and more in one glass style. Drag them where you want; they snap to the edges and to each other.</p>
       </div>
       <div class="glass feature rise">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></div>
+        <div class="ico"><svg class="px" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path d="M11 2h3v1h-3zM10 3h4v1h-4zM9 4h4v1h-4zM8 5h3v1h-3zM2 6h1v1h-1zM7 6h3v1h-3zM2 7h2v1h-2zM6 7h3v1h-3zM3 8h5v1h-5zM4 9h3v1h-3zM3 10h4v1h-4zM2 11h3v1h-3zM6 11h2v1h-2zM2 12h2v1h-2zM7 12h2v1h-2z" fill="currentColor"/></svg></div>
         <h3>PvP tools</h3>
         <p>Combat hitboxes, a crosshair and swing cooldown bar you paint pixel by pixel, and a saturation outline traced from your own pack.</p>
       </div>
       <div class="glass feature rise">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div>
+        <div class="ico"><svg class="px" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path d="M7 2h2v1h-2zM7 3h2v1h-2zM7 4h2v1h-2zM7 5h2v1h-2zM12 5h2v1h-2zM7 6h2v1h-2zM12 6h2v1h-2zM7 7h2v1h-2zM12 7h2v1h-2zM2 8h2v1h-2zM7 8h2v1h-2zM12 8h2v1h-2zM2 9h2v1h-2zM7 9h2v1h-2zM12 9h2v1h-2zM2 10h2v1h-2zM7 10h2v1h-2zM12 10h2v1h-2zM2 11h2v1h-2zM7 11h2v1h-2zM12 11h2v1h-2zM2 12h2v1h-2zM7 12h2v1h-2zM12 12h2v1h-2zM2 13h2v1h-2zM7 13h2v1h-2zM12 13h2v1h-2z" fill="currentColor"/></svg></div>
         <h3>More FPS</h3>
         <p>Optimization mods like ImmediatelyFast, FerriteCore and ModernFix built in, mobs behind walls skipped, and borderless fullscreen on F11.</p>
       </div>
       <div class="glass feature rise">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg></div>
+        <div class="ico"><svg class="px" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path d="M5 1h6v1h-6zM3 2h2v1h-2zM7 2h2v1h-2zM11 2h2v1h-2zM2 3h1v1h-1zM7 3h2v1h-2zM13 3h1v1h-1zM1 4h1v1h-1zM7 4h2v1h-2zM14 4h1v1h-1zM1 5h14v1h-14zM1 6h1v1h-1zM7 6h2v1h-2zM14 6h1v1h-1zM1 7h1v1h-1zM7 7h2v1h-2zM14 7h1v1h-1zM1 8h1v1h-1zM7 8h2v1h-2zM14 8h1v1h-1zM1 9h1v1h-1zM7 9h2v1h-2zM14 9h1v1h-1zM1 10h14v1h-14zM1 11h1v1h-1zM7 11h2v1h-2zM14 11h1v1h-1zM2 12h1v1h-1zM7 12h2v1h-2zM13 12h1v1h-1zM3 13h2v1h-2zM7 13h2v1h-2zM11 13h2v1h-2zM5 14h6v1h-6z" fill="currentColor"/></svg></div>
         <h3>Minimap and world map</h3>
         <p>Shaded hills, deep water and caves, waypoints with beacon beams, and a fair-play switch for servers that limit map mods.</p>
       </div>
       <div class="glass feature rise">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></svg></div>
+        <div class="ico"><svg class="px" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 3h14v1h-14zM1 4h1v1h-1zM14 4h1v1h-1zM1 5h1v1h-1zM5 5h2v1h-2zM14 5h1v1h-1zM1 6h1v1h-1zM5 6h4v1h-4zM14 6h1v1h-1zM1 7h1v1h-1zM5 7h6v1h-6zM14 7h1v1h-1zM1 8h1v1h-1zM5 8h6v1h-6zM14 8h1v1h-1zM1 9h1v1h-1zM5 9h4v1h-4zM14 9h1v1h-1zM1 10h1v1h-1zM5 10h2v1h-2zM14 10h1v1h-1zM1 11h1v1h-1zM14 11h1v1h-1zM1 12h14v1h-14z" fill="currentColor"/></svg></div>
         <h3>Replays and clips</h3>
         <p>Watch a fight back from any angle, save clips of your best moments, and hide names and servers with streamer mode.</p>
       </div>
       <div class="glass feature rise">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg></div>
+        <div class="ico"><svg class="px" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 1h5v1h-5zM10 1h5v1h-5zM1 2h1v1h-1zM5 2h6v1h-6zM14 2h1v1h-1zM1 3h1v1h-1zM14 3h1v1h-1zM1 4h1v1h-1zM14 4h1v1h-1zM1 5h1v1h-1zM14 5h1v1h-1zM1 6h3v1h-3zM12 6h3v1h-3zM3 7h1v1h-1zM12 7h1v1h-1zM3 8h1v1h-1zM12 8h1v1h-1zM3 9h1v1h-1zM12 9h1v1h-1zM3 10h1v1h-1zM12 10h1v1h-1zM3 11h1v1h-1zM12 11h1v1h-1zM3 12h1v1h-1zM12 12h1v1h-1zM3 13h1v1h-1zM12 13h1v1h-1zM3 14h10v1h-10z" fill="currentColor"/></svg></div>
         <h3>Cosmetics and friends</h3>
         <p>Capes, wings, hats, pets, shields and effects that other Axoli players see, plus a friends list with who's online.</p>
       </div>
@@ -367,7 +473,7 @@
   <section id="launcher" class="wrap">
     <div class="split">
       <div class="shot rise">
-        <img src="assets/launcher-home.jpg" alt="The Axoli Launcher's Home page, with the Play button over a coral reef" width="1290" height="780" loading="lazy">
+        <img src="assets/launcher-home.jpg" alt="The Axoli Launcher's Home page, with the Play button over a coral reef" width="966" height="574" loading="lazy">
         <span class="cap">The Axoli Launcher</span>
       </div>
       <div class="rise">
@@ -400,7 +506,7 @@
       </div>
       <div class="dl-col">
         <a class="dl" href="https://github.com/ColinJMMC/axoliclient/releases/latest/download/AxoliLauncher-Setup.exe" data-asset="AxoliLauncher-Setup.exe" data-main-dl="file" rel="noopener">
-          <span class="dl-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7 10.5l5 5 5-5"/><path d="M5 20h14"/></svg></span>
+          <span class="dl-icon"><svg class="px" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path d="M7 1h2v1h-2zM7 2h2v1h-2zM7 3h2v1h-2zM7 4h2v1h-2zM7 5h2v1h-2zM3 6h2v1h-2zM7 6h2v1h-2zM11 6h2v1h-2zM4 7h2v1h-2zM7 7h2v1h-2zM10 7h2v1h-2zM5 8h6v1h-6zM6 9h4v1h-4zM7 10h2v1h-2zM2 12h12v1h-12zM2 13h12v1h-12z" fill="currentColor"/></svg></span>
           <span><strong>DOWNLOAD</strong><small>AxoliLauncher-Setup.exe</small></span>
         </a>
         <!-- shown once a release has the macOS or Linux launcher -->
@@ -412,7 +518,7 @@
         <div class="step"><b>3</b><h3>Press Play</h3><p>The launcher downloads the game and Axoli the first time, then you're in.</p></div>
       </div>
       <div class="smart">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg>
+        <svg class="px" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path d="M7 1h2v1h-2zM6 2h1v1h-1zM9 2h1v1h-1zM6 3h1v1h-1zM9 3h1v1h-1zM5 4h1v1h-1zM10 4h1v1h-1zM5 5h1v1h-1zM7 5h2v1h-2zM10 5h1v1h-1zM4 6h1v1h-1zM7 6h2v1h-2zM11 6h1v1h-1zM4 7h1v1h-1zM7 7h2v1h-2zM11 7h1v1h-1zM3 8h1v1h-1zM7 8h2v1h-2zM12 8h1v1h-1zM3 9h1v1h-1zM7 9h2v1h-2zM12 9h1v1h-1zM2 10h1v1h-1zM13 10h1v1h-1zM2 11h1v1h-1zM7 11h2v1h-2zM13 11h1v1h-1zM1 12h1v1h-1zM14 12h1v1h-1zM1 13h14v1h-14z" fill="currentColor"/></svg>
         <span><strong>Windows may warn you once.</strong> The installer isn't code-signed yet, so Windows SmartScreen can show "Windows protected your PC" the first time. Choose <strong>More info</strong>, then <strong>Run anyway</strong>. Updates after that install without it.</span>
       </div>
     </div>
@@ -426,7 +532,7 @@
           <span class="ver-mc">26.3</span>
           <span class="ver-meta">Newest · Java 25</span>
           <a class="ver-dl" href="https://github.com/ColinJMMC/axoliclient/releases/latest/download/Axoli-Client-26.3.jar" data-asset="Axoli-Client-26.3.jar" rel="noopener">
-            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7 10.5l5 5 5-5"/><path d="M5 20h14"/></svg></span>
+            <span><svg class="px" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path d="M7 1h2v1h-2zM7 2h2v1h-2zM7 3h2v1h-2zM7 4h2v1h-2zM7 5h2v1h-2zM3 6h2v1h-2zM7 6h2v1h-2zM11 6h2v1h-2zM4 7h2v1h-2zM7 7h2v1h-2zM10 7h2v1h-2zM5 8h6v1h-6zM6 9h4v1h-4zM7 10h2v1h-2zM2 12h12v1h-12zM2 13h12v1h-12z" fill="currentColor"/></svg></span>
             Download <small>.jar</small>
           </a>
           <a class="ver-api" href="https://modrinth.com/mod/fabric-api/versions?g=26.3&amp;l=fabric" rel="noopener">Needs Fabric API for 26.3 &rarr;</a>
@@ -435,7 +541,7 @@
           <span class="ver-mc">1.21.11</span>
           <span class="ver-meta">Java 21</span>
           <a class="ver-dl" href="https://github.com/ColinJMMC/axoliclient/releases/latest/download/Axoli-Client-1.21.11.jar" data-asset="Axoli-Client-1.21.11.jar" rel="noopener">
-            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7 10.5l5 5 5-5"/><path d="M5 20h14"/></svg></span>
+            <span><svg class="px" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path d="M7 1h2v1h-2zM7 2h2v1h-2zM7 3h2v1h-2zM7 4h2v1h-2zM7 5h2v1h-2zM3 6h2v1h-2zM7 6h2v1h-2zM11 6h2v1h-2zM4 7h2v1h-2zM7 7h2v1h-2zM10 7h2v1h-2zM5 8h6v1h-6zM6 9h4v1h-4zM7 10h2v1h-2zM2 12h12v1h-12zM2 13h12v1h-12z" fill="currentColor"/></svg></span>
             Download <small>.jar</small>
           </a>
           <a class="ver-api" href="https://modrinth.com/mod/fabric-api/versions?g=1.21.11&amp;l=fabric" rel="noopener">Needs Fabric API for 1.21.11 &rarr;</a>
@@ -444,7 +550,7 @@
           <span class="ver-mc">1.21.4</span>
           <span class="ver-meta">Java 21</span>
           <a class="ver-dl" href="https://github.com/ColinJMMC/axoliclient/releases/latest/download/Axoli-Client-1.21.4.jar" data-asset="Axoli-Client-1.21.4.jar" rel="noopener">
-            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7 10.5l5 5 5-5"/><path d="M5 20h14"/></svg></span>
+            <span><svg class="px" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path d="M7 1h2v1h-2zM7 2h2v1h-2zM7 3h2v1h-2zM7 4h2v1h-2zM7 5h2v1h-2zM3 6h2v1h-2zM7 6h2v1h-2zM11 6h2v1h-2zM4 7h2v1h-2zM7 7h2v1h-2zM10 7h2v1h-2zM5 8h6v1h-6zM6 9h4v1h-4zM7 10h2v1h-2zM2 12h12v1h-12zM2 13h12v1h-12z" fill="currentColor"/></svg></span>
             Download <small>.jar</small>
           </a>
           <a class="ver-api" href="https://modrinth.com/mod/fabric-api/versions?g=1.21.4&amp;l=fabric" rel="noopener">Needs Fabric API for 1.21.4 &rarr;</a>
@@ -756,13 +862,12 @@ document.body.classList.remove('no-js');
       b.y -= b.s * dt * 3;
       if (b.y < -0.05) { b.y = 1.05; b.x = Math.random(); }
       const x = b.x * innerWidth + Math.sin(now / 900 + b.w) * 6, y = b.y * innerHeight;
-      ctx.beginPath();
-      ctx.arc(x, y, b.r, 0, Math.PI * 2);
+      const s = Math.max(2, Math.round(b.r)) * 2, bx = Math.round(x - s / 2), by = Math.round(y - s / 2);
       ctx.strokeStyle = 'rgba(210, 245, 255, 0.35)';
-      ctx.lineWidth = 1;
-      ctx.stroke();
+      ctx.lineWidth = 2;
+      ctx.strokeRect(bx, by, s, s);
       ctx.fillStyle = 'rgba(255, 255, 255, 0.45)';
-      ctx.fillRect(x - b.r * 0.4, y - b.r * 0.5, Math.max(1, b.r * 0.35), Math.max(1, b.r * 0.35));
+      ctx.fillRect(bx + 2, by + 2, 2, 2);
     }
     if (!document.hidden) requestAnimationFrame(tick); else document.addEventListener('visibilitychange', () => { last = performance.now(); requestAnimationFrame(tick); }, { once: true });
   };
